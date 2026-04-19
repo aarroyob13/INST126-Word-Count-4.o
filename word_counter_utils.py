@@ -39,3 +39,49 @@ def process_file(file_path, word, case_choice):
     }
 
     return result_data
+
+# Refactored directory processing into function
+
+def process_directory(directory_path, word, case_choice):
+    """
+    Read every visible file in a directory,
+    count the target word or phrase in each file,
+    print results, and return a list of dictionaries.
+    """
+
+    results_list = []
+
+    directory_contents = os.listdir(directory_path)
+
+    file_list = [
+        file_name for file_name in directory_contents
+        if os.path.isfile(os.path.join(directory_path, file_name))
+    ]
+
+    for file_name in file_list:
+        full_file_path = os.path.join(directory_path, file_name)
+
+        try: 
+            with open(full_file_path, "r") as file_connection:
+                contents = file_connection.read()
+        except:
+            print("Could not read file: " + file_name)
+            continue
+
+        count = count_word_in_text(contents, word, case_choice)
+
+        print("The word (" + word + ") was found " + str(count) + " times in this file: " + file_name)
+
+        result_data = {
+            "word": word,
+            "directory": os.path.basename(directory_path),
+            "file": file_name,
+            "count": count
+        }
+
+        results_list.append(result_data)
+
+    return results_list
+
+
+            
