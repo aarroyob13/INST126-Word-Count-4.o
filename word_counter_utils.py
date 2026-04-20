@@ -21,7 +21,7 @@ def process_file(file_path, word, case_choice):
     """
 
     try:
-        with open(file_path, "r") as file_connection:
+        with open(file_path, mode="r") as file_connection:
             contents = file_connection.read()
     except:
         print("Could not read file.")
@@ -62,7 +62,7 @@ def process_directory(directory_path, word, case_choice):
         full_file_path = os.path.join(directory_path, file_name)
 
         try: 
-            with open(full_file_path, "r") as file_connection:
+            with open(full_file_path, mode="r") as file_connection:
                 contents = file_connection.read()
         except:
             print("Could not read file: " + file_name)
