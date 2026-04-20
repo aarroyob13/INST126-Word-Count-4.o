@@ -27,14 +27,14 @@ while not os.path.exists(user_path):
 # Ask the user for the word or phrase to count
 found_word = input("Enter a single word or a two-word phrase that you want to count: ")
 
-# Check whether the user entered more than two words
-space_count = found_word.count(" ")
-
-if space_count > 1:
+# Stop the program if the user enters more than two words
+if found_word.count(" ") > 1:
     raise ValueError("Please enter only a single word or a two-word phrase.")
 
 # Ask the user whether the count should be case-sensitive
 case_choice = input("Should the search be case-sensitive? Enter yes or no: ").lower()
+
+# keep asking until the user enters yes or no
 while case_choice != "yes" and case_choice != "no":
     print("Invalid choice.")
     case_choice = input("Please enter yes or no: ").lower()
