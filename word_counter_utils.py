@@ -1,4 +1,5 @@
 import os
+print(os.getcwd)
 
 # Function that counts words/phrase in a text
 def count_word_in_text(contents, word, case_choice):
@@ -11,6 +12,10 @@ def count_word_in_text(contents, word, case_choice):
          return contents.count(word)
     else:
           return contents.lower().count(word.lower())
+
+# Test 
+#print(count_word_in_text("Spam spam SPAM", "spam", "yes"))
+#print(count_word_in_text("Spam spam SPAM", "spam", "no"))
 
 
 # Refactored single file processing into a function 
@@ -40,6 +45,9 @@ def process_file(file_path, word, case_choice):
 
     return result_data
 
+# Test 
+#print(process_file("sample.txt", "spam", "no"))
+
 # Refactored directory processing into function
 
 def process_directory(directory_path, word, case_choice):
@@ -48,7 +56,6 @@ def process_directory(directory_path, word, case_choice):
     count the target word or phrase in each file,
     print results, and return a list of dictionaries.
     """
-
     results_list = []
 
     directory_contents = os.listdir(directory_path)
@@ -57,7 +64,7 @@ def process_directory(directory_path, word, case_choice):
         file_name for file_name in directory_contents
         if os.path.isfile(os.path.join(directory_path, file_name))
     ]
-
+    
     for file_name in file_list:
         full_file_path = os.path.join(directory_path, file_name)
 
@@ -83,5 +90,7 @@ def process_directory(directory_path, word, case_choice):
 
     return results_list
 
+#Test
+#print(process_directory("Word_counting_4.0/monty_python_sketches", "spam", "no"))
 
             
