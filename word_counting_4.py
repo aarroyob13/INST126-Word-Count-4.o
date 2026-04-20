@@ -1,4 +1,5 @@
 # Import os so the program can work with files and directories
+from Word_Counting_3.0.word_counting_3 import search_settings
 import os
 
 # Import functions from the module word_counter_utils.py 
@@ -40,11 +41,13 @@ while case_choice != "yes" and case_choice != "no":
     case_choice = input("Please enter yes or no: ").lower()
 
 # Make a list to store all results
+search_settings = (found_word, case_choice)
+
 results_list = []
 
 # If the user entered a file, process just that file
 if os.path.isfile(user_path):
-    result = process_file(user_path, found_word, case_choice)
+    result = process_file(user_path, search_settings[0], search_settings[1])
 
 # Avoid appending None if the file could not be processed 
     if result is not None:
@@ -52,8 +55,7 @@ if os.path.isfile(user_path):
 
 # If the user entered a directory, process every file in that directory
 elif os.path.isdir(user_path):
-    results_list = process_directory(user_path, found_word, case_choice)
-
+    results_list = process_directory(user_path, search_settings[0], search_settings[1])
 
 # Write a readable text results file
 with open("wordcount_results.txt", mode="w") as results_file:
