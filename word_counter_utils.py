@@ -1,8 +1,7 @@
 import os
-print(os.getcwd)
 
 # Function that counts words/phrase in a text
-def count_word_in_text(contents, word, case_choice):
+def count_word_in_text(contents: str, word: str, case_choice: str) -> int:
     """ 
     Count how many times a word or phrase apppears in a string.
     Returns the total count.
@@ -19,7 +18,7 @@ def count_word_in_text(contents, word, case_choice):
 
 
 # Refactored single file processing into a function 
-def process_file(file_path, word, case_choice):
+def process_file(file_path: str, word: str, case_choice: str) -> dict:
     """
     Read one file, count the target word or phrase,
     print the results, and return a dictionary of result data.
@@ -50,7 +49,7 @@ def process_file(file_path, word, case_choice):
 
 # Refactored directory processing into function
 
-def process_directory(directory_path, word, case_choice):
+def process_directory(directory_path: str, word: str, case_choice: str) -> list:
     """
     Read every visible file in a directory,
     count the target word or phrase in each file,
@@ -92,5 +91,3 @@ def process_directory(directory_path, word, case_choice):
 
 #Test
 #print(process_directory("Word_counting_4.0/monty_python_sketches", "spam", "no"))
-
-            
