@@ -1,6 +1,9 @@
 # Import os so the program can work with files and directories
 import os
 
+# Import functions from the module word_counter_utils.py 
+from word_counter_utils import count_word_in_text, process_directory, process_directory
+
 # Show the user the current working directory
 current_dir = os.getcwd()
 print("Current working directory:")
