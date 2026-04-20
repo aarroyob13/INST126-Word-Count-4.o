@@ -2,7 +2,7 @@
 import os
 
 # Import functions from the module word_counter_utils.py 
-from word_counter_utils import count_word_in_text, process_directory, process_directory
+from word_counter_utils import process_file, process_directory
 
 # Show the user the current working directory
 current_dir = os.getcwd()
@@ -39,97 +39,21 @@ while case_choice != "yes" and case_choice != "no":
     print("Invalid choice.")
     case_choice = input("Please enter yes or no: ").lower()
 
-# Store search settings together as one fixed group of values
-search_settings = (found_word, case_choice)
-
 # Make a list to store all results
 results_list = []
 
-# If the user entered a file path, search only that file
+# If the user entered a file, process just that file
 if os.path.isfile(user_path):
-    try:
-        with open(user_path, mode="r") as file_connection:
-            contents = file_connection.read()
-    except FileNotFoundError:
-        print("The file could not be opened.")
-        exit()
+    result = process_file(user_path, found_word, case_choice)
 
-    print()
-    print("The contents of that file were:")
-    print(contents)
-    print()
+# Avoid appending None if the file could not be processed 
+    if result is not None:
+        results_list.append(result)
 
-    if search_settings[1] == "yes":
-        count = contents.count(search_settings[0])
-    elif search_settings[1] == "no":
-        count = contents.lower().count(search_settings[0].lower())
-    else:
-        print("Invalid choice. Defaulting to case-sensitive search.")
-        count = contents.count(search_settings[0])
-
-    message_result = (
-         f"The word ({search_settings[0]}) was found " 
-         f"{count} times in this file: {user_path}"
-     )
- 
-    print(message_result)
-
-    # Store labeled result information in a dictionary
-    result_data = {
-        "word": search_settings[0],
-        "directory": os.path.dirname(user_path),
-        "file": user_path,
-        "count": count
-    }
-
-    results_list.append(result_data)
-
-# If the user entered a directory path, search every file in that directory
+# If the user entered a directory, process every file in that directory
 elif os.path.isdir(user_path):
-    directory_contents = os.listdir(user_path)
+    results_list = process_directory(user_path, found_word, case_choice)
 
-    print("The contents of that directory are:")
-    print(directory_contents)
-    print()
-
-    # Build a list of only the files inside the directory
-    file_list = [
-        file_name for file_name in directory_contents
-        if os.path.isfile(os.path.join(user_path, file_name))
-    ]
-
-    for file_name in file_list:
-        full_file_path = os.path.join(user_path, file_name)
-
-        try:
-            with open(full_file_path, mode="r") as file_connection:
-                contents = file_connection.read()
-        except:
-            print("Could not read file: " + file_name)
-            continue
-
-        if search_settings[1] == "yes":
-            count = contents.count(search_settings[0])
-        elif search_settings[1] == "no":
-            count = contents.lower().count(search_settings[0].lower())
-        else:
-            count = contents.count(search_settings[0])
-
-        message_result = (
-            f"The word ({search_settings[0]}) was found "
-            f"{count} times in this file: {file_name}"
-        )
-
-        print(message_result)
-
-        result_data = {
-            "word": search_settings[0],
-            "directory": os.path.basename(user_path),
-            "file": file_name,
-            "count": count
-        }
-
-        results_list.append(result_data)
 
 # Write a readable text results file
 with open("wordcount_results.txt", mode="w") as results_file:
