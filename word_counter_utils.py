@@ -27,7 +27,7 @@ def process_file(file_path: str, word: str, case_choice: str) -> dict:
     try:
         with open(file_path, mode="r") as file_connection:
             contents = file_connection.read()
-    except:
+    except OSError:
         print("Could not read file.")
         return None
 
@@ -70,7 +70,7 @@ def process_directory(directory_path: str, word: str, case_choice: str) -> list:
         try: 
             with open(full_file_path, mode="r") as file_connection:
                 contents = file_connection.read()
-        except:
+        except OSError:
             print("Could not read file: " + file_name)
             continue
 
