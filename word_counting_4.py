@@ -101,10 +101,5 @@ with open("wordcount_results.txt", mode="w") as results_file:
 # Write a CSV results file
 with open("wordcount_results.csv", mode="w") as csv_file:
     for result in results_list:
-        csv_line = (
-            f"{result['word']},"
-            f"{result['directory']},"
-            f"{result['file']},"
-            f"{result['count']}"
-        )
+        csv_line = f"{result['word']},{result['directory']},{result['file']},{result['count']}"
         csv_file.write(csv_line + "\n")
